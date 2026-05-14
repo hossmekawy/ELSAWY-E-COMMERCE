@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/hussien/AppData/Roaming/Claude/local-agent-mode-sessions/skills-plugin/7f0b3997-9834-481d-9c83-ca2bcc2ab042/64394f47-5c54-4407-a930-b0437d7be63c/skills/ui-ux-pro-max/**)",
+      "Bash(python scripts/search.py \"industrial machines ecommerce RTL Arabic manufacturing B2B B2C\" --design-system -p \"Mohamed Elsawy Group\" -f markdown)",
+      "Bash(dir \"C:\\\\Users\\\\hussien\\\\AppData\\\\Roaming\\\\Claude\\\\local-agent-mode-sessions\\\\skills-plugin\\\\7f0b3997-9834-481d-9c83-ca2bcc2ab042\\\\64394f47-5c54-4407-a930-b0437d7be63c\\\\skills\\\\ui-ux-pro-max\")",
+      "Bash(venv/Scripts/pip install *)",
+      "Bash(mkdir -p apps/__TRACKED_VAR__/migrations)",
+      "Bash(touch apps/__TRACKED_VAR__/__init__.py)",
+      "Bash(touch apps/__TRACKED_VAR__/migrations/__init__.py)",
+      "Bash(venv/Scripts/python manage.py makemigrations accounts products promotions orders quotes spare_parts services cms inventory)",
+      "Bash(venv/Scripts/python -c \"import os; os.environ['DJANGO_SETTINGS_MODULE']='config.settings.dev'; import django; django.setup\\(\\); import drf_spectacular.views as v; print\\([x for x in dir\\(v\\) if 'Spectacular' in x]\\)\")",
+      "Bash(New-Item -ItemType Directory -Force \"E:\\\\projects\\\\ELSAWY E-COMMERCE\\\\frontend\\\\app\\\\\\(store\\)\\\\categories\\\\[slug]\")",
+      "Bash(Out-Null)",
+      "Bash(New-Item -ItemType Directory -Force \"E:\\\\projects\\\\ELSAWY E-COMMERCE\\\\frontend\\\\app\\\\\\(store\\)\\\\spare-parts\")",
+      "Bash(New-Item -ItemType Directory -Force \"E:\\\\projects\\\\ELSAWY E-COMMERCE\\\\frontend\\\\app\\\\\\(store\\)\\\\search\")",
+      "Bash(New-Item -ItemType Directory -Force \"E:\\\\projects\\\\ELSAWY E-COMMERCE\\\\frontend\\\\app\\\\\\(store\\)\\\\about\")",
+      "Bash(New-Item -ItemType Directory -Force \"E:\\\\projects\\\\ELSAWY E-COMMERCE\\\\frontend\\\\app\\\\\\(store\\)\\\\contact\")",
+      "Bash(New-Item -ItemType Directory -Force \"E:\\\\projects\\\\ELSAWY E-COMMERCE\\\\frontend\\\\app\\\\\\(store\\)\\\\account\")",
+      "PowerShell(Get-ChildItem \"E:\\\\projects\\\\ELSAWY E-COMMERCE\\\\frontend\\\\app\\\\\\(admin\\)\\\\products\" -Force | ForEach-Object { $_.FullName })",
+      "PowerShell(npm run build 2>&1)"
+    ]
+  }
+}
