@@ -29,6 +29,7 @@ class ServiceRequest(models.Model):
     assigned_technician = models.CharField(max_length=300, blank=True, verbose_name='الفني المعين')
     scheduled_date = models.DateField(null=True, blank=True, verbose_name='تاريخ الزيارة المجدولة')
     resolution_notes = models.TextField(blank=True, verbose_name='ملاحظات الحل')
+    service_cost = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True, verbose_name='تكلفة الصيانة (EGP)')
     warranty_valid = models.BooleanField(default=False, verbose_name='الضمان ساري')
     created_at = models.DateTimeField(auto_now_add=True, verbose_name='تاريخ الطلب')
     updated_at = models.DateTimeField(auto_now=True, verbose_name='تاريخ التحديث')

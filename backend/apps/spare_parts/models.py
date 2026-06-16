@@ -14,7 +14,7 @@ class SparePart(models.Model):
     brand = models.ForeignKey(
         Brand, on_delete=models.SET_NULL, null=True, blank=True, verbose_name='العلامة التجارية'
     )
-    image = models.ImageField(upload_to='spare_parts/', blank=True, null=True, verbose_name='الصورة')
+    image = models.URLField(max_length=1000, blank=True, default='', verbose_name='الصورة')
     description_ar = models.TextField(blank=True, verbose_name='الوصف بالعربية')
     description_en = models.TextField(blank=True, verbose_name='الوصف بالإنجليزية')
     is_active = models.BooleanField(default=True, verbose_name='مفعل')

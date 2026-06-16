@@ -30,7 +30,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(({
         ref={ref}
         id={inputId}
         className={clsx(
-          'w-full px-4 py-2.5 text-sm border rounded-lg bg-white transition-colors min-h-[44px]',
+          'w-full px-4 py-2.5 text-sm border rounded-lg bg-white text-gray-900 transition-colors min-h-[44px]',
           'focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent',
           error
             ? 'border-red-500 focus:ring-red-500'

@@ -4,8 +4,8 @@ from django.conf import settings
 from django.conf.urls.static import static
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView, SpectacularRedocView
 
-admin.site.site_header = 'مجموعة الصاوي - لوحة الإدارة'
-admin.site.site_title = 'مجموعة الصاوي'
+admin.site.site_header = 'محمد الصاوي - لوحة الإدارة'
+admin.site.site_title = 'محمد الصاوي'
 admin.site.index_title = 'إدارة المتجر'
 
 urlpatterns = [

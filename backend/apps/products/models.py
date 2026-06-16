@@ -10,7 +10,7 @@ class Category(models.Model):
         'self', on_delete=models.SET_NULL, null=True, blank=True,
         related_name='children', verbose_name='الفئة الرئيسية'
     )
-    image = models.ImageField(upload_to='categories/', blank=True, null=True, verbose_name='الصورة')
+    image = models.URLField(max_length=1000, blank=True, default='', verbose_name='الصورة')
     is_active = models.BooleanField(default=True, verbose_name='مفعل')
     order = models.PositiveIntegerField(default=0, verbose_name='الترتيب')
 
@@ -26,7 +26,7 @@ class Category(models.Model):
 class Brand(models.Model):
     name = models.CharField(max_length=200, verbose_name='الاسم')
     slug = models.SlugField(max_length=200, unique=True)
-    logo = models.ImageField(upload_to='brands/', blank=True, null=True, verbose_name='الشعار')
+    logo = models.URLField(max_length=1000, blank=True, default='', verbose_name='الشعار')
     description = models.TextField(blank=True, verbose_name='الوصف')
     is_active = models.BooleanField(default=True, verbose_name='مفعل')
 
@@ -61,7 +61,10 @@ class Product(models.Model):
     is_active = models.BooleanField(default=True, verbose_name='مفعل')
     is_featured = models.BooleanField(default=False, verbose_name='مميز')
     is_new_arrival = models.BooleanField(default=False, verbose_name='وصل حديثاً')
-    main_image = models.ImageField(upload_to='products/', blank=True, null=True, verbose_name='الصورة الرئيسية')
+    is_special_offer = models.BooleanField(default=False, verbose_name='عرض خاص')
+    main_image = models.URLField(max_length=1000, blank=True, default='', verbose_name='الصورة الرئيسية')
+    video_url = models.URLField(max_length=1000, blank=True, default='', verbose_name='رابط الفيديو')
+    search_keywords = models.TextField(blank=True, default='', verbose_name='كلمات البحث')
     created_at = models.DateTimeField(auto_now_add=True, verbose_name='تاريخ الإضافة')
     updated_at = models.DateTimeField(auto_now=True, verbose_name='تاريخ التحديث')
 
@@ -82,7 +85,7 @@ class ProductImage(models.Model):
     product = models.ForeignKey(
         Product, on_delete=models.CASCADE, related_name='images', verbose_name='المنتج'
     )
-    image = models.ImageField(upload_to='products/gallery/', verbose_name='الصورة')
+    image = models.URLField(max_length=1000, blank=True, default='', verbose_name='الصورة')
     alt_text = models.CharField(max_length=300, blank=True, verbose_name='النص البديل')
     order = models.PositiveIntegerField(default=0, verbose_name='الترتيب')
 

@@ -39,4 +39,26 @@ class AdminQuoteRespondView(APIView):
         quote.admin_response = serializer.validated_data['admin_response']
         quote.status = serializer.validated_data['status']
         quote.save()
+
+        if quote.phone and quote.admin_response:
+            try:
+                from apps.notifications.service import notify_customer
+                product_name = ''
+                if quote.product:
+                    product_name = quote.product.name_ar
+                elif quote.product_description:
+                    product_name = quote.product_description
+                msg = (
+                    f"مرحباً {quote.full_name} 👋\n"
+                    f"بخصوص طلب عرض السعر رقم *#{quote.pk}*"
+                    + (f"\nالمنتج: {product_name}" if product_name else "") + "\n"
+                    f"──────────────────\n"
+                    f"{quote.admin_response}\n"
+                    f"──────────────────\n"
+                    f"فريق محمد الصاوي 🏭"
+                )
+                notify_customer(quote.phone, msg)
+            except Exception:
+                pass
+
         return Response(QuoteRequestSerializer(quote).data)

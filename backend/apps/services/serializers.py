@@ -9,8 +9,14 @@ class ServiceRequestSerializer(serializers.ModelSerializer):
         model = ServiceRequest
         fields = ['id', 'customer', 'full_name', 'phone', 'product', 'machine_model',
                   'issue_description', 'status', 'status_display', 'assigned_technician',
-                  'scheduled_date', 'resolution_notes', 'warranty_valid', 'created_at']
-        read_only_fields = ['id', 'status', 'assigned_technician', 'resolution_notes', 'created_at']
+                  'scheduled_date', 'resolution_notes', 'service_cost', 'warranty_valid', 'created_at']
+        read_only_fields = ['id', 'status', 'assigned_technician', 'resolution_notes', 'service_cost', 'created_at']
+
+
+class AdminServiceUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ServiceRequest
+        fields = ['status', 'assigned_technician', 'scheduled_date', 'resolution_notes', 'service_cost', 'warranty_valid']
 
 
 class ServiceAssignSerializer(serializers.Serializer):

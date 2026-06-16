@@ -1,20 +1,21 @@
 'use client'
-import { use } from 'react'
+
 import { useRouter } from 'next/navigation'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useAuth } from '@/lib/auth/AuthContext'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import api from '@/lib/api'
-import ProductForm, { ProductFormData } from '@/components/admin/ProductForm'
+import ProductForm, { ProductFormData, GalleryImage } from '@/components/admin/ProductForm'
 import LoadingSpinner from '@/components/shared/LoadingSpinner'
+import { getApiErrorMessage } from '@/lib/utils/apiError'
 import toast from 'react-hot-toast'
 
-interface Props { params: Promise<{ slug: string }> }
+interface Props { params: { slug: string } }
 
 export default function EditProductPage({ params }: Props) {
-  const { slug } = use(params)
+  const { slug } = params
   const { accessToken } = useAuth()
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
   const router = useRouter()
   const qc = useQueryClient()
   const headers = { Authorization: `Bearer ${accessToken}` }
@@ -26,17 +27,45 @@ export default function EditProductPage({ params }: Props) {
   })
 
   const { mutate, isPending } = useMutation({
-    mutationFn: (data: ProductFormData) => api.patch(`/admin/products/${slug}/`, data, { headers }),
+    mutationFn: async (data: ProductFormData) => {
+      const { gallery_images, ...productData } = data
+
+      // 1. Save core product data (includes video_url)
+      const res = await api.patch(`/admin/products/${slug}/`, productData, { headers })
+
+      // 2. Sync gallery: delete removed images, create new ones
+      const originalImages: GalleryImage[] = product?.images || []
+      const originalIds = new Set(originalImages.map((i: GalleryImage) => i.id).filter(Boolean))
+      const keptIds = new Set(gallery_images.filter(i => i.id).map(i => i.id))
+
+      const toDelete = Array.from(originalIds).filter(id => !keptIds.has(id))
+      const toCreate = gallery_images.filter(i => !i.id)
+
+      await Promise.all([
+        ...toDelete.map(id =>
+          api.delete(`/admin/product-images/${id}/`, { headers })
+        ),
+        ...toCreate.map((img) =>
+          api.post(`/admin/products/${slug}/images/`, {
+            image: img.image,
+            alt_text: img.alt_text || '',
+            order: gallery_images.findIndex(g => g === img),
+          }, { headers })
+        ),
+      ])
+
+      return res
+    },
     onSuccess: () => {
       toast.success(t('تم الحفظ', 'Saved'))
       qc.invalidateQueries({ queryKey: ['admin-product', slug] })
       router.push('/products')
     },
-    onError: () => toast.error(t('حدث خطأ', 'An error occurred')),
+    onError: (error) => toast.error(getApiErrorMessage(error, lang) || t('حدث خطأ', 'An error occurred')),
   })
 
   if (isLoading) return <div className="flex justify-center py-16"><LoadingSpinner size="lg" /></div>
-  if (!product) return <div className="text-center py-16 text-gray-400">{t('المنتج غير موجود', 'Product not found')}</div>
+  if (!product) return <div className="text-center py-16 text-on-surface-variant">{t('المنتج غير موجود', 'Product not found')}</div>
 
   const defaultValues: Partial<ProductFormData> = {
     name_ar: product.name_ar,
@@ -53,12 +82,22 @@ export default function EditProductPage({ params }: Props) {
     is_featured: product.is_featured,
     is_new_arrival: product.is_new_arrival,
     main_image: product.main_image || null,
+    video_url: product.video_url || '',
+    gallery_images: (product.images || []).map((img: GalleryImage) => ({
+      id: img.id,
+      image: img.image,
+      alt_text: img.alt_text || '',
+      order: img.order,
+    })),
     specs: product.specs || [],
+    search_keywords: product.search_keywords || '',
   }
 
   return (
     <div className="max-w-4xl">
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">{t('تعديل المنتج', 'Edit Product')}</h1>
+      <div className="flex items-center justify-between mb-6">
+        <h1 className="text-xl font-bold text-on-surface">{t('تعديل المنتج', 'Edit Product')}</h1>
+      </div>
       <ProductForm
         defaultValues={defaultValues}
         onSubmit={(data) => mutate(data)}

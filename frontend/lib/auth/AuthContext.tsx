@@ -70,16 +70,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const logout = async () => {
     try {
-      if (accessToken) {
-        const API = process.env.NEXT_PUBLIC_API_URL
-        await axios.post(`${API}/auth/logout/`, {}, {
-          headers: { Authorization: `Bearer ${accessToken}` },
-        })
-      }
+      // Call our Next.js server route — it reads the httpOnly cookie
+      // and forwards the refresh token to Django for blacklisting.
+      await fetch('/api/auth/logout', {
+        method: 'POST',
+        headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
+      })
     } catch {}
     setAccessToken(null)
     setUser(null)
-    await fetch('/api/auth/set-cookie', { method: 'DELETE' })
   }
 
   return (

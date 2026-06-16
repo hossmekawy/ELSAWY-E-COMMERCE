@@ -30,9 +30,12 @@ export default function AdminBrandsPage() {
   })
 
   const save = useMutation({
-    mutationFn: () => editing
-      ? api.patch(`/admin/brands/${editing.id}/`, form, { headers })
-      : api.post('/admin/brands/', form, { headers }),
+    mutationFn: () => {
+      const payload = { ...form, logo: form.logo ?? '' }
+      return editing
+        ? api.patch(`/admin/brands/${editing.id}/`, payload, { headers })
+        : api.post('/admin/brands/', payload, { headers })
+    },
     onSuccess: () => {
       toast.success(t('تم الحفظ', 'Saved'))
       qc.invalidateQueries({ queryKey: ['admin-brands'] })
@@ -54,35 +57,40 @@ export default function AdminBrandsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-gray-900">{t('العلامات التجارية', 'Brands')}</h1>
-        <Button variant="primary" size="sm" onClick={() => { setEditing(null); setForm({ name: '', logo: null, is_active: true }); setOpen(true) }}>
+      <div className="flex items-center justify-between mb-6">
+        <h1 className="text-xl font-bold text-on-surface">{t('العلامات التجارية', 'Brands')}</h1>
+        <button
+          onClick={() => { setEditing(null); setForm({ name: '', logo: null, is_active: true }); setOpen(true) }}
+          className="bg-primary text-white px-4 py-2 rounded text-sm font-medium hover:bg-primary/90">
           + {t('براند جديد', 'New Brand')}
-        </Button>
+        </button>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
         {isLoading ? (
           <div className="col-span-4 flex justify-center py-16"><LoadingSpinner size="lg" /></div>
         ) : (data || []).map((b: Brand) => (
-          <div key={b.id} className="bg-white rounded-xl border border-gray-200 p-4">
+          <div key={b.id} className="bg-white border border-outline-variant rounded-lg shadow-card p-4">
             <div className="h-16 relative mb-3">
               {b.logo ? (
                 <Image src={b.logo} alt={b.name} fill className="object-contain" />
               ) : (
-                <div className="w-full h-full flex items-center justify-center bg-gray-100 rounded-lg">
-                  <span className="text-gray-400 text-xl font-bold">{b.name[0]}</span>
+                <div className="w-full h-full flex items-center justify-center bg-surface-low rounded-lg">
+                  <span className="text-on-surface-variant text-xl font-bold">{b.name[0]}</span>
                 </div>
               )}
             </div>
-            <p className="font-semibold text-gray-900 mb-1">{b.name}</p>
-            <p className="font-mono text-xs text-gray-400 mb-3">{b.slug}</p>
-            <div className="flex gap-2">
-              <button onClick={() => openEdit(b)} className="text-primary text-xs hover:underline">{t('تعديل', 'Edit')}</button>
+            <p className="font-semibold text-on-surface mb-1">{b.name}</p>
+            <p className="font-mono text-xs text-on-surface-variant mb-3">{b.slug}</p>
+            <div className="flex gap-3">
+              <button onClick={() => openEdit(b)} className="text-primary text-xs hover:underline font-medium">{t('تعديل', 'Edit')}</button>
               <button onClick={() => { if (confirm(t('تأكيد الحذف؟', 'Confirm?'))) del.mutate(b.id) }} className="text-red-500 text-xs hover:underline">{t('حذف', 'Delete')}</button>
             </div>
           </div>
         ))}
+        {!isLoading && !(data || []).length && (
+          <div className="col-span-4 text-center py-16 text-on-surface-variant">{t('لا توجد علامات تجارية', 'No brands')}</div>
+        )}
       </div>
 
       <Modal isOpen={open} onClose={() => setOpen(false)} title={editing ? t('تعديل البراند', 'Edit Brand') : t('براند جديد', 'New Brand')}>

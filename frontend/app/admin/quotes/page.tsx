@@ -5,16 +5,15 @@ import { useQuery } from '@tanstack/react-query'
 import { useAuth } from '@/lib/auth/AuthContext'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import api from '@/lib/api'
-import Badge from '@/components/shared/Badge'
 import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import Pagination from '@/components/shared/Pagination'
 
-const STATUS_VARIANTS: Record<string, 'gray' | 'accent' | 'success' | 'warning' | 'danger'> = {
-  new: 'accent',
-  reviewed: 'warning',
-  responded: 'success',
-  converted: 'success',
-  rejected: 'danger',
+const STATUS_COLORS: Record<string, string> = {
+  new:       'bg-amber-50 text-amber-700 border border-amber-200',
+  reviewed:  'bg-blue-50 text-blue-700 border border-blue-200',
+  responded: 'bg-green-50 text-green-700 border border-green-200',
+  converted: 'bg-purple-50 text-purple-700 border border-purple-200',
+  rejected:  'bg-red-50 text-red-700 border border-red-200',
 }
 
 export default function AdminQuotesPage() {
@@ -34,41 +33,47 @@ export default function AdminQuotesPage() {
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-gray-900">{t('طلبات عروض الأسعار', 'Quote Requests')}</h1>
+      <div className="flex items-center justify-between mb-6">
+        <h1 className="text-xl font-bold text-on-surface">{t('طلبات عروض الأسعار', 'Quote Requests')}</h1>
+      </div>
 
-      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+      <div className="bg-white border border-outline-variant rounded-lg overflow-hidden shadow-card">
         {isLoading ? (
           <div className="flex justify-center py-16"><LoadingSpinner size="lg" /></div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-gray-50 border-b border-gray-100">
+              <thead className="bg-surface-low">
                 <tr>
-                  <th className="text-start px-5 py-3 text-gray-500 font-medium">#</th>
-                  <th className="text-start px-5 py-3 text-gray-500 font-medium">{t('الاسم', 'Name')}</th>
-                  <th className="text-start px-5 py-3 text-gray-500 font-medium">{t('الشركة', 'Company')}</th>
-                  <th className="text-start px-5 py-3 text-gray-500 font-medium">{t('الهاتف', 'Phone')}</th>
-                  <th className="text-start px-5 py-3 text-gray-500 font-medium">{t('الحالة', 'Status')}</th>
-                  <th className="text-start px-5 py-3 text-gray-500 font-medium">{t('التاريخ', 'Date')}</th>
-                  <th className="px-5 py-3"></th>
+                  <th className="text-start px-5 py-3 text-xs font-semibold text-on-surface-variant uppercase tracking-wider border-b border-outline-variant">#</th>
+                  <th className="text-start px-5 py-3 text-xs font-semibold text-on-surface-variant uppercase tracking-wider border-b border-outline-variant">{t('الاسم', 'Name')}</th>
+                  <th className="text-start px-5 py-3 text-xs font-semibold text-on-surface-variant uppercase tracking-wider border-b border-outline-variant">{t('الشركة', 'Company')}</th>
+                  <th className="text-start px-5 py-3 text-xs font-semibold text-on-surface-variant uppercase tracking-wider border-b border-outline-variant">{t('الهاتف', 'Phone')}</th>
+                  <th className="text-start px-5 py-3 text-xs font-semibold text-on-surface-variant uppercase tracking-wider border-b border-outline-variant">{t('الحالة', 'Status')}</th>
+                  <th className="text-start px-5 py-3 text-xs font-semibold text-on-surface-variant uppercase tracking-wider border-b border-outline-variant">{t('التاريخ', 'Date')}</th>
+                  <th className="px-5 py-3 border-b border-outline-variant"></th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-50">
+              <tbody>
                 {quotes.map((q: { id: number; full_name: string; company_name?: string; phone: string; status: string; created_at: string }) => (
-                  <tr key={q.id} className="hover:bg-gray-50">
-                    <td className="px-5 py-3 font-mono text-gray-600">#{q.id}</td>
-                    <td className="px-5 py-3 font-medium text-gray-900">{q.full_name}</td>
-                    <td className="px-5 py-3 text-gray-600">{q.company_name || '—'}</td>
-                    <td className="px-5 py-3 font-mono text-gray-600">{q.phone}</td>
-                    <td className="px-5 py-3"><Badge variant={STATUS_VARIANTS[q.status] || 'gray'} size="sm">{q.status}</Badge></td>
-                    <td className="px-5 py-3 text-gray-500">{new Date(q.created_at).toLocaleDateString('ar-EG')}</td>
+                  <tr key={q.id} className="border-b border-outline-variant/50 hover:bg-surface-low transition-colors">
+                    <td className="px-5 py-3 font-mono text-on-surface-variant">#{q.id}</td>
+                    <td className="px-5 py-3 font-medium text-on-surface">{q.full_name}</td>
+                    <td className="px-5 py-3 text-on-surface-variant">{q.company_name || '—'}</td>
+                    <td className="px-5 py-3 font-mono text-on-surface-variant">{q.phone}</td>
                     <td className="px-5 py-3">
-                      <Link href={`/admin/quotes/${q.id}`} className="text-primary text-sm hover:underline">{t('عرض', 'View')}</Link>
+                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${STATUS_COLORS[q.status] || 'bg-gray-50 text-gray-600 border border-gray-200'}`}>
+                        {q.status}
+                      </span>
+                    </td>
+                    <td className="px-5 py-3 text-on-surface-variant">{new Date(q.created_at).toLocaleDateString('ar-EG')}</td>
+                    <td className="px-5 py-3">
+                      <Link href={`/admin/quotes/${q.id}`} className="text-primary text-sm hover:underline font-medium">{t('عرض', 'View')}</Link>
                     </td>
                   </tr>
                 ))}
                 {quotes.length === 0 && (
-                  <tr><td colSpan={7} className="px-5 py-12 text-center text-gray-400">{t('لا توجد طلبات', 'No requests')}</td></tr>
+                  <tr><td colSpan={7} className="px-5 py-12 text-center text-on-surface-variant">{t('لا توجد طلبات', 'No requests')}</td></tr>
                 )}
               </tbody>
             </table>

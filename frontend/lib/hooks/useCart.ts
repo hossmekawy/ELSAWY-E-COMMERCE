@@ -79,12 +79,11 @@ export const useCartStore = create<CartState>()(
       setCoupon: (coupon) => set({ coupon }),
 
       getTotal: () => {
-        const { items, coupon } = get()
-        const subtotal = items.reduce(
+        const { items } = get()
+        return items.reduce(
           (sum, item) => sum + parseFloat(item.product_detail.effective_price) * item.quantity,
           0
         )
-        return coupon ? subtotal - coupon.discount_amount : subtotal
       },
 
       getItemCount: () =>

@@ -34,42 +34,44 @@ export default function DataTable<T extends Record<string, unknown>>({
 
   return (
     <div>
-      <div className="overflow-x-auto rounded-xl border border-gray-200">
-        <table className="w-full text-sm">
-          <thead className="bg-gray-50 border-b border-gray-200">
-            <tr>
-              {columns.map((col) => (
-                <th
-                  key={String(col.key)}
-                  className="px-4 py-3 text-start text-xs font-semibold text-gray-600 uppercase tracking-wide"
-                >
-                  {col.header}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-100 bg-white">
-            {data.length === 0 ? (
+      <div className="bg-white border border-outline-variant rounded-lg overflow-hidden shadow-card">
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="bg-surface-low">
               <tr>
-                <td colSpan={columns.length} className="py-12 text-center text-gray-400">
-                  {emptyMessage}
-                </td>
+                {columns.map((col) => (
+                  <th
+                    key={String(col.key)}
+                    className="px-4 py-3 text-start text-xs font-semibold text-on-surface-variant uppercase tracking-wider border-b border-outline-variant"
+                  >
+                    {col.header}
+                  </th>
+                ))}
               </tr>
-            ) : (
-              data.map((row, i) => (
-                <tr key={i} className="hover:bg-gray-50 transition-colors">
-                  {columns.map((col) => (
-                    <td key={String(col.key)} className={`px-4 py-3 ${col.className || ''}`}>
-                      {col.render
-                        ? col.render(row)
-                        : String(row[col.key as keyof T] ?? '')}
-                    </td>
-                  ))}
+            </thead>
+            <tbody>
+              {data.length === 0 ? (
+                <tr>
+                  <td colSpan={columns.length} className="py-12 text-center text-on-surface-variant">
+                    {emptyMessage}
+                  </td>
                 </tr>
-              ))
-            )}
-          </tbody>
-        </table>
+              ) : (
+                data.map((row, i) => (
+                  <tr key={i} className="border-b border-outline-variant/50 hover:bg-surface-low transition-colors">
+                    {columns.map((col) => (
+                      <td key={String(col.key)} className={`px-4 py-3 ${col.className || ''}`}>
+                        {col.render
+                          ? col.render(row)
+                          : String(row[col.key as keyof T] ?? '')}
+                      </td>
+                    ))}
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {currentPage && totalPages && onPageChange && (

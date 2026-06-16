@@ -236,11 +236,11 @@ class Command(BaseCommand):
     def _create_static_pages(self):
         pages = [
             {'slug': 'about', 'title_ar': 'من نحن', 'title_en': 'About Us',
-             'content_ar': 'مجموعة الصاوي — متخصصون في بيع وصيانة ماكينات الخياطة والتطريز والقص الصناعية منذ عام 1990.'},
+             'content_ar': 'محمد الصاوي — متخصصون في بيع وصيانة ماكينات الخياطة والتطريز والقص الصناعية منذ عام 1990.'},
             {'slug': 'contact', 'title_ar': 'تواصل معنا', 'title_en': 'Contact Us',
              'content_ar': 'للتواصل معنا: info@elsawy.com | 01234567890'},
             {'slug': 'terms', 'title_ar': 'الشروط والأحكام', 'title_en': 'Terms & Conditions',
-             'content_ar': 'تخضع جميع المبيعات لشروط وأحكام مجموعة الصاوي.'},
+             'content_ar': 'تخضع جميع المبيعات لشروط وأحكام محمد الصاوي.'},
             {'slug': 'privacy', 'title_ar': 'سياسة الخصوصية', 'title_en': 'Privacy Policy',
              'content_ar': 'نحن نحترم خصوصيتك ونحمي بياناتك الشخصية.'},
         ]

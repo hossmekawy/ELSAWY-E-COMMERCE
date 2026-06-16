@@ -3,7 +3,7 @@ from rest_framework.permissions import IsAuthenticated, IsAdminUser, AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from .models import ServiceRequest
-from .serializers import ServiceRequestSerializer, ServiceAssignSerializer
+from .serializers import ServiceRequestSerializer, ServiceAssignSerializer, AdminServiceUpdateSerializer
 
 
 class ServiceRequestCreateView(generics.CreateAPIView):
@@ -37,8 +37,12 @@ class AdminServiceListView(generics.ListAPIView):
 
 class AdminServiceDetailView(generics.RetrieveUpdateAPIView):
     queryset = ServiceRequest.objects.all()
-    serializer_class = ServiceRequestSerializer
     permission_classes = [IsAdminUser]
+
+    def get_serializer_class(self):
+        if self.request.method in ('PATCH', 'PUT'):
+            return AdminServiceUpdateSerializer
+        return ServiceRequestSerializer
 
 
 class AdminServiceAssignView(APIView):

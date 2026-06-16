@@ -10,6 +10,14 @@ const nextConfig = {
         protocol: 'https',
         hostname: '**.cloudinary.com',
       },
+      {
+        protocol: 'https',
+        hostname: 'mohamedelsawy.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.mohamedelsawy.com',
+      },
     ],
   },
 }
