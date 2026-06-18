@@ -37,6 +37,8 @@ def smart_search_queryset(queryset, q):
     q = q.strip()
     # Tokenise on whitespace / punctuation but keep Arabic intact
     tokens = [t for t in re.split(r'[\s\-_,،]+', q) if len(t) >= 1]
+    if not tokens:
+        return queryset.none()
 
     FIELDS = [
         'name_ar', 'name_en',
